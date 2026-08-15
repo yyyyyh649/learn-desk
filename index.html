@@ -199,6 +199,82 @@
     .board-goal{grid-template-columns:170px 1fr 1.1fr}
     .board-goal .ring-wrap{border-right:1px solid var(--line);padding-right:18px}
   }
+
+/* ===== 打卡 Tab (30天计划, 数据存 state.tracker30) ===== */
+.tk-stats{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.tk-stat{flex:0 0 132px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;min-width:0}
+.tk-stat-total{background:var(--grad);border:none;color:#fff}
+.tk-num{font-size:17px;font-weight:800;line-height:1.2}
+.tk-label{font-size:11.5px;opacity:.75;margin:2px 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-bar{height:5px;border-radius:99px;background:rgba(120,120,140,.18)}
+.tk-stat-total .tk-bar{background:rgba(255,255,255,.3)}
+.tk-fill{height:100%;border-radius:99px;background:var(--green);transition:width .3s}
+.tk-stat-total .tk-fill{background:#fff}
+.tk-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.tk-phases{display:flex;gap:6px;flex-wrap:wrap}
+.tk-phase{padding:7px 13px;border-radius:99px;font-size:13px;font-weight:650;border:1px solid var(--line);background:#fff;color:var(--ink2);transition:.15s}
+.tk-phase.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.tk-tools-r{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.tk-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:14px;-webkit-overflow-scrolling:touch}
+.tk-day{flex:0 0 auto;min-width:76px;text-align:center;padding:8px 10px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--card)}
+.tk-day .tk-day-n{display:block;font-size:12px;font-weight:750}
+.tk-day .tk-day-d{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.tk-day.on{border-color:var(--purple);background:var(--purple);color:#fff}
+.tk-day.on .tk-day-d{color:rgba(255,255,255,.8)}
+.tk-day.done .tk-day-n::after{content:' ✓';color:var(--green)}
+.tk-day.on.done .tk-day-n::after{color:#fff}
+.tk-day.today{outline:2px solid var(--amber);outline-offset:-1px}
+.tk-daycard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 6px;margin-bottom:16px}
+.tk-dhead{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}
+.tk-crumb{font-size:12px;color:var(--purple);font-weight:700}
+.tk-dtitle{font-size:17px;font-weight:800;margin:2px 0}
+.tk-dmeta{font-size:12px;color:var(--muted)}
+.tk-date{text-align:center;flex:0 0 auto}
+.tk-ddate{font-size:20px;font-weight:850;line-height:1.1}
+.tk-dwd{font-size:11.5px;color:var(--muted)}
+.tk-dbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tk-dbar .tk-bar{flex:1}
+.tk-pct{font-size:12.5px;font-weight:700;white-space:nowrap}
+.tk-selall{margin-bottom:12px}
+.tk-group{border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;margin-bottom:12px;overflow:hidden}
+.tk-gtitle{display:flex;align-items:center;gap:8px;padding:10px 13px;background:var(--bg2);font-size:13.5px;font-weight:750}
+.tk-ico{font-size:15px}
+.tk-tag{font-size:10.5px;padding:2px 8px;border-radius:99px;background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
+.tk-tag-kp{background:#eef2ff;color:#6d5ae8;border-color:#e2e4ff}
+.tk-tag-py{background:#e0f2fe;color:#0284c7;border-color:#d0e9fb}
+.tk-tag-carl{background:#fef3c7;color:#b45309;border-color:#fde68a}
+.tk-tag-lc{background:#fee2e2;color:#dc2626;border-color:#fecaca}
+.tk-tag-hw{background:#d1fae5;color:#059669;border-color:#a7f3d0}
+.tk-gcount{margin-left:auto;font-size:12px;font-weight:800;color:var(--ink2)}
+.tk-task{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-top:1px solid var(--line);cursor:pointer;transition:background .12s}
+.tk-task:hover{background:var(--bg2)}
+.tk-task.on .tk-text{text-decoration:line-through;color:var(--muted)}
+.tk-cb{flex:0 0 auto;width:19px;height:19px;border-radius:6px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;margin-top:1px}
+.tk-task.on .tk-cb{background:var(--green);border-color:var(--green)}
+.tk-text{flex:1;font-size:13.5px;line-height:1.45;word-break:break-word}
+.tk-link{flex:0 0 auto;font-size:12.5px;color:var(--purple);font-weight:700;text-decoration:none;white-space:nowrap;padding-left:8px}
+.tk-link:hover{text-decoration:underline}
+.tk-ovday{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);margin-bottom:10px;overflow:hidden}
+.tk-ovhead{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none}
+.tk-ovhead:hover{background:var(--bg2)}
+.tk-ovn{flex:0 0 auto;font-size:12.5px;font-weight:850;color:var(--purple);background:#eef2ff;padding:4px 9px;border-radius:8px}
+.tk-ovt{flex:1;font-size:14px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk-ovm{font-size:11.5px;color:var(--muted);font-weight:500}
+.tk-ovp{font-size:13px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.tk-ovp.c100{color:var(--green)}
+.tk-ovarr{color:var(--muted);font-size:11px;transition:transform .2s}
+.tk-ovday.open .tk-ovarr{transform:rotate(90deg)}
+.tk-ovbody{display:none;border-top:1px solid var(--line);padding:4px 12px 10px}
+.tk-ovday.open .tk-ovbody{display:block}
+.tk-ovbody .tk-group{margin:10px 0 0}
+.tk-empty{text-align:center;color:var(--muted);padding:40px 0}
+.tk-msg{font-size:13px;color:var(--ink2);margin-bottom:12px;line-height:1.6}
+.tk-num-big{font-size:26px;font-weight:850;color:var(--purple)}
+@media(max-width:767px){
+  .tk-stat{flex-basis:112px}
+  .tk-tools-r{margin-left:0;width:100%}
+  .tk-dtitle{font-size:15.5px}
+}
 </style>
 </head>
 <body>
@@ -208,6 +284,7 @@
     <button data-tab="board"><span class="nic" id="ni-board"></span>看板</button>
     <button data-tab="weekly"><span class="nic" id="ni-weekly"></span>周报</button>
     <button data-tab="mine"><span class="nic" id="ni-mine"></span>我的</button>
+    <button data-tab="tracker"><span class="nic" id="ni-tracker"></span>打卡</button>
   </nav>
   <main class="main">
     <div id="banner" class="hidden"></div>
@@ -215,6 +292,7 @@
     <section id="tab-board" class="tab hidden"></section>
     <section id="tab-weekly" class="tab hidden"></section>
     <section id="tab-mine" class="tab hidden"></section>
+    <section id="tab-tracker" class="tab hidden"></section>
   </main>
 </div>
 
@@ -229,6 +307,7 @@ const ICONS={
   board:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',
   weekly:'<rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 3v3M16 3v3M8 13h2M14 13h2M8 16.5h2"/>',
   mine:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',
+  tracker:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v3M16 3v3"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   check:'<path d="M5 13l4 4L19 7"/>',
   edit:'<path d="M14 5l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/>',
@@ -271,6 +350,9 @@ function migrate(s){
   if(!Array.isArray(s.goals)) s.goals=[];
   if(!s.weeklyNotes||typeof s.weeklyNotes!=='object') s.weeklyNotes={};
   if(!s.meta||typeof s.meta!=='object') s.meta={};
+  if(!s.tracker30||typeof s.tracker30!=='object') s.tracker30={checkState:{},shifts:{}};
+  if(!s.tracker30.checkState||typeof s.tracker30.checkState!=='object') s.tracker30.checkState={};
+  if(!s.tracker30.shifts||typeof s.tracker30.shifts!=='object') s.tracker30.shifts={};
   s.goals.forEach(function(g){
     if(!g.id) g.id=uid();
     if(typeof g.total!=='number') g.total=0;
@@ -505,11 +587,11 @@ function totalRecords(){return state.goals.reduce(function(s,g){return s+g.recor
 function fmt(n){return (Math.round(n*10)/10).toString();}
 function el(id){return document.getElementById(id);}
 function setTab(name){
-  ['today','board','weekly','mine'].forEach(function(t){
+  ['today','board','weekly','mine','tracker'].forEach(function(t){
     el('tab-'+t).classList.toggle('hidden',t!==name);
     const nb=document.querySelector('.nav button[data-tab="'+t+'"]'); if(nb)nb.classList.toggle('active',t===name);
   });
-  if(name==='today')renderToday();else if(name==='board')renderBoard();else if(name==='weekly')renderWeekly();else renderMine();
+  if(name==='today')renderToday();else if(name==='board')renderBoard();else if(name==='weekly')renderWeekly();else if(name==='tracker'){tkRender();}else renderMine();
   window.scrollTo(0,0);
 }
 function renderBanner(){
@@ -980,10 +1062,1055 @@ function exportJSON(){
 
 /* ============ 初始化 ============ */
 function initNavIcons(){
-  ['today','board','weekly','mine'].forEach(function(t){
+  ['today','board','weekly','mine','tracker'].forEach(function(t){
     el('ni-'+t).innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICONS[t]+'</svg>';
   });
 }
+
+/* ============ 打卡 Tab (30天计划) — 数据存 state.tracker30, 走现有 save() 多端同步 ============ */
+// ====== URL HELPERS ======
+const KP_BASE = "https://chatglm.cn/studyBuddy/detail/68f0b8c110eea3e78b0e0e5e?id=6a7bd6ec675044a64c163433&lang=zh&share_by=673b3461c1ff1ad0b28bbb47&nodeId=";
+const CARL_BASE = "https://programmercarl.com/algo/";
+const PY_BASE = "https://docs.python.org/zh-cn/3/tutorial/";
+const LC_BASE = "https://leetcode.cn/problems/";
+const HW_URL = "https://www.nowcoder.com/exam/oj/ta?tpId=37";
+const LC_STUDYPLAN = "https://leetcode.cn/studyplan/top-100-liked/";
+
+function kp(id, name, nodeId){
+  return { text: id + " " + name, url: KP_BASE + nodeId };
+}
+
+// ====== PLAN DATA (30 days) ======
+const TK_PLAN = [
+
+// ============ PHASE 1: 语法筑基 (DAY 1-7) ============
+{phase:1,day:1,date:"8/12",weekday:"周三",title:"开启学习之旅",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00001","总体目标概览","6a7bd7a1ba7ea25419c653ee"),
+kp("K00002","34天三阶段时间表","6a7bd7a1ba7ea25419c653ef"),
+kp("K00003","每日时间分配表","6a7bd7a1ba7ea25419c653f0"),
+kp("K00004","刷题核心心法","6a7bd7a1ba7ea25419c653f1"),
+]},
+{name:"Python 教程",tag:"py",items:[
+{text:"Ch.1 课前甜点（30min快速翻）",url:PY_BASE+"appetite.html"},
+{text:"Ch.2 使用 Python 的解释器（15min跳读）",url:PY_BASE+"interpreter.html"},
+{text:"Ch.3 Python 速览（2h精读：数字/字符串/list）",url:PY_BASE+"introduction.html"},
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"刷题方法论",url:CARL_BASE+"other/shuati.html"},
+{text:"数组理论基础",url:CARL_BASE+"array/array-basics.html"},
+{text:"何时使用库函数",url:CARL_BASE+"fundamentals/when-to-use-library-functions.html"},
+{text:"二分查找 #704",url:CARL_BASE+"array/0704-binary-search.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#704 二分查找（热身）",url:LC_BASE+"binary-search/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:1,day:2,date:"8/13",weekday:"周四",title:"控制流与数组",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00005","变量、类型与运算符","6a7bd7a1ba7ea25419c653f2"),
+kp("K00006","字符串与输入输出","6a7bd7a1ba7ea25419c653f3"),
+]},
+{name:"Python 教程",tag:"py",items:[
+{text:"Ch.4 更多控制流工具（if/for/while/函数/迭代器/生成器）",url:PY_BASE+"controlflow.html"},
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"移除元素 #27",url:CARL_BASE+"array/0027-remove-element.html"},
+{text:"有序数组的平方 #977",url:CARL_BASE+"array/0977-squares-of-a-sorted-array.html"},
+{text:"长度最小的子数组 #209（滑动窗口入门）",url:CARL_BASE+"array/0209-minimum-size-subarray-sum.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#283 移动零",url:LC_BASE+"move-zeroes/"},
+{text:"#11 盛最多水的容器",url:LC_BASE+"container-with-most-water/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:1,day:3,date:"8/14",weekday:"周五",title:"数据结构与螺旋矩阵",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00007","条件、循环与函数","6a7bd7a1ba7ea25419c653f4"),
+kp("K00008","列表推导式","6a7bd7a1ba7ea25419c653f5"),
+]},
+{name:"Python 教程",tag:"py",items:[
+{text:"Ch.5 数据结构（列表/栈/队列/推导式/del/tuple/set/字典）",url:PY_BASE+"datastructures.html"},
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"螺旋矩阵II #59",url:CARL_BASE+"array/0059-spiral-matrix-ii.html"},
+{text:"区间和（卡码网）",url:CARL_BASE+"array/kamacoder-0058-range-sum.html"},
+{text:"开发商购买土地（卡码网）",url:CARL_BASE+"array/kamacoder-0044-land-purchase.html"},
+{text:"数组总结篇",url:CARL_BASE+"array/array-summary.html"},
+{text:"链表理论基础",url:CARL_BASE+"linked-list/linked-list-basics.html"},
+{text:"移除链表元素 #203",url:CARL_BASE+"linked-list/0203-remove-linked-list-elements.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#15 三数之和",url:LC_BASE+"3sum/"},
+{text:"#42 接雨水",url:LC_BASE+"trapping-rain-water/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:1,day:4,date:"8/15",weekday:"周六",title:"模块与链表深入",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00009","列表与字典","6a7bd7a1ba7ea25419c653f6"),
+kp("K00010","集合与元组","6a7bd7a1ba7ea25419c653f7"),
+]},
+{name:"Python 教程",tag:"py",items:[
+{text:"Ch.6 模块（import/包/标准模块）",url:PY_BASE+"modules.html"},
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"设计链表 #707",url:CARL_BASE+"linked-list/0707-design-linked-list.html"},
+{text:"反转链表 #206",url:CARL_BASE+"linked-list/0206-reverse-linked-list.html"},
+{text:"两两交换链表中的节点 #24",url:CARL_BASE+"other/0024-swap-nodes-in-pairs.html"},
+{text:"删除链表的倒数第N个节点 #19",url:CARL_BASE+"linked-list/0019-remove-nth-node-from-end-of-list.html"},
+{text:"链表总结篇",url:CARL_BASE+"linked-list/linked-list-summary.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#160 相交链表",url:LC_BASE+"intersection-of-two-linked-lists/"},
+{text:"#206 反转链表",url:LC_BASE+"reverse-linked-list/"},
+{text:"#234 回文链表",url:LC_BASE+"palindrome-linked-list/"},
+{text:"#141 环形链表",url:LC_BASE+"linked-list-cycle/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:1,day:5,date:"8/16",weekday:"周日",title:"输入输出与哈希表",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00011","堆与双端队列","6a7bd7a1ba7ea25419c653f8"),
+kp("K00012","面向对象基础","6a7bd7a1ba7ea25419c653f9"),
+]},
+{name:"Python 教程",tag:"py",items:[
+{text:"Ch.7 输入与输出（f-string/文件读写/json）",url:PY_BASE+"inputoutput.html"},
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"哈希表理论基础",url:CARL_BASE+"hash-table/hash-table-basics.html"},
+{text:"有效的字母异位词 #242",url:CARL_BASE+"hash-table/0242-valid-anagram.html"},
+{text:"两个数组的交集 #349",url:CARL_BASE+"hash-table/0349-intersection-of-two-arrays.html"},
+{text:"两数之和 #1",url:CARL_BASE+"hash-table/0001-two-sum.html"},
+{text:"快乐数 #202",url:CARL_BASE+"hash-table/0202-happy-number.html"},
+{text:"四数相加II #454",url:CARL_BASE+"hash-table/0454-4sum-ii.html"},
+{text:"赎金信 #383",url:CARL_BASE+"hash-table/0383-ransom-note.html"},
+{text:"三数之和 #15",url:CARL_BASE+"hash-table/0015-3sum.html"},
+{text:"四数之和 #18",url:CARL_BASE+"hash-table/0018-4sum.html"},
+{text:"哈希表总结篇",url:CARL_BASE+"hash-table/hash-table-summary.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#1 两数之和",url:LC_BASE+"two-sum/"},
+{text:"#49 字母异位词分组",url:LC_BASE+"group-anagrams/"},
+{text:"#128 最长连续序列",url:LC_BASE+"longest-consecutive-sequence/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:1,day:6,date:"8/17",weekday:"周一",title:"异常处理与字符串",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00013","内置函数与排序","6a7bd7a1ba7ea25419c653fa"),
+kp("K00014","位运算与常用模块","6a7bd7a1ba7ea25419c653fb"),
+]},
+{name:"Python 教程",tag:"py",items:[
+{text:"Ch.8 错误和异常（try/except/raise/finally）",url:PY_BASE+"errors.html"},
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"反转字符串 #344",url:CARL_BASE+"string/0344-reverse-string.html"},
+{text:"反转字符串II #541",url:CARL_BASE+"string/0541-reverse-string-ii.html"},
+{text:"替换数字（卡码网）",url:CARL_BASE+"string/kamacoder-0054-replace-digits.html"},
+{text:"反转字符串里的单词 #151",url:CARL_BASE+"string/0151-reverse-words-in-a-string.html"},
+{text:"右旋字符串（卡码网）",url:CARL_BASE+"string/kamacoder-0055-right-rotate-string.html"},
+{text:"KMP算法 #28 找出字符串中第一个匹配项的下标",url:CARL_BASE+"string/0028-find-the-index-of-the-first-occurrence-in-a-string.html"},
+{text:"重复的子字符串 #459",url:CARL_BASE+"string/0459-repeated-substring-pattern.html"},
+{text:"字符串总结篇",url:CARL_BASE+"string/string-summary.html"},
+{text:"双指针法总结",url:CARL_BASE+"two-pointers/two-pointers-summary.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#3 无重复字符的最长子串",url:LC_BASE+"longest-substring-without-repeating-characters/"},
+{text:"#438 找到字符串中所有字母异位词",url:LC_BASE+"find-all-anagrams-in-a-string/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:1,day:7,date:"8/18",weekday:"周二",title:"类与栈队列入门",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00015","平台价值与资源","6a7bd7a1ba7ea25419c653fc"),
+kp("K00016","五步刷题法","6a7bd7a1ba7ea25419c653fd"),
+kp("K00017","基础结构专题","6a7bd7a1ba7ea25419c653fe"),
+kp("K00018","线性特殊结构","6a7bd7a1ba7ea25419c653ff"),
+kp("K00019","搜索与优化","6a7bd7a1ba7ea25419c65400"),
+]},
+{name:"Python 教程",tag:"py",items:[
+{text:"Ch.9 类（OOP基础：类/继承/多态）",url:PY_BASE+"classes.html"},
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"栈与队列理论基础",url:CARL_BASE+"stack-queue/stack-and-queue-basics.html"},
+{text:"用栈实现队列 #232",url:CARL_BASE+"stack-queue/0232-implement-queue-using-stacks.html"},
+{text:"用队列实现栈 #225",url:CARL_BASE+"stack-queue/0225-implement-stack-using-queues.html"},
+{text:"有效的括号 #20",url:CARL_BASE+"stack-queue/0020-valid-parentheses.html"},
+{text:"删除相邻重复项 #1047",url:CARL_BASE+"stack-queue/1047-remove-all-adjacent-duplicates-in-string.html"},
+{text:"逆波兰表达式求值 #150",url:CARL_BASE+"stack-queue/0150-evaluate-reverse-polish-notation.html"},
+{text:"滑动窗口最大值 #239",url:CARL_BASE+"stack-queue/0239-sliding-window-maximum.html"},
+{text:"前K个高频元素 #347",url:CARL_BASE+"stack-queue/0347-top-k-frequent-elements.html"},
+{text:"栈与队列总结篇",url:CARL_BASE+"stack-queue/stack-and-queue-summary.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#20 有效的括号",url:LC_BASE+"valid-parentheses/"},
+{text:"#155 最小栈",url:LC_BASE+"min-stack/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"阶段①总复盘：Python 语法笔记 + 错题回顾",url:""},
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+// ============ PHASE 2: 专题突破 (DAY 8-21) ============
+{phase:2,day:8,date:"8/19",weekday:"周三",title:"双指针&滑动窗口",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00020","难度分布与备考策略","6a7bd7a1ba7ea25419c65401"),
+kp("K00021","哈希与双指针","6a7bd7a1ba7ea25419c65402"),
+]},
+{name:"Python 教程",tag:"py",items:[
+{text:"Ch.10 标准库概览",url:PY_BASE+"stdlib.html"},
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"双指针法总结",url:CARL_BASE+"two-pointers/two-pointers-summary.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#142 环形链表II",url:LC_BASE+"linked-list-cycle-ii/"},
+{text:"#19 删除链表的倒数第N个节点",url:LC_BASE+"remove-nth-node-from-end-of-list/"},
+{text:"#24 两两交换链表中的节点",url:LC_BASE+"swap-nodes-in-pairs/"},
+{text:"#25 K个一组翻转链表",url:LC_BASE+"reverse-nodes-in-k-group/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:2,day:9,date:"8/20",weekday:"周四",title:"链表收尾&子串",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00022","滑动窗口与子串","6a7bd7a1ba7ea25419c65403"),
+]},
+{name:"Python 教程",tag:"py",items:[
+{text:"Ch.11 标准库概览 II",url:PY_BASE+"stdlib2.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#138 复制带随机指针的链表",url:LC_BASE+"copy-list-with-random-pointer/"},
+{text:"#148 排序链表",url:LC_BASE+"sort-list/"},
+{text:"#23 合并K个排序链表",url:LC_BASE+"merge-k-sorted-lists/"},
+{text:"#146 LRU缓存",url:LC_BASE+"lru-cache/"},
+{text:"#560 和为K的子数组",url:LC_BASE+"subarray-sum-equals-k/"},
+{text:"#239 滑动窗口最大值",url:LC_BASE+"sliding-window-maximum/"},
+{text:"#76 最小覆盖子串",url:LC_BASE+"minimum-window-substring/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:2,day:10,date:"8/21",weekday:"周五",title:"数组&矩阵",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00023","普通数组","6a7bd7a1ba7ea25419c65404"),
+kp("K00024","矩阵","6a7bd7a1ba7ea25419c65405"),
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#53 最大子数组和",url:LC_BASE+"maximum-subarray/"},
+{text:"#56 合并区间",url:LC_BASE+"merge-intervals/"},
+{text:"#189 轮转数组",url:LC_BASE+"rotate-array/"},
+{text:"#238 除自身以外数组的乘积",url:LC_BASE+"product-of-array-except-self/"},
+{text:"#41 缺失的第一个正数",url:LC_BASE+"first-missing-positive/"},
+{text:"#73 矩阵置零",url:LC_BASE+"set-matrix-zeroes/"},
+{text:"#54 螺旋矩阵",url:LC_BASE+"spiral-matrix/"},
+{text:"#48 旋转图像",url:LC_BASE+"rotate-image/"},
+{text:"#240 搜索二维矩阵II",url:LC_BASE+"search-a-2d-matrix-ii/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:2,day:11,date:"8/22",weekday:"周六",title:"二叉树入门",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00025","链表全题单","6a7bd7a1ba7ea25419c65406"),
+kp("K00026","二叉树专题","6a7bd7a1ba7ea25419c65407"),
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"二叉树理论基础",url:CARL_BASE+"binary-tree/binary-tree-basics.html"},
+{text:"二叉树的递归遍历（前/中/后序）",url:CARL_BASE+"binary-tree/0094-binary-tree-inorder-traversal.html"},
+{text:"二叉树的迭代遍历",url:CARL_BASE+"binary-tree/iterative-traversal-of-binary-tree.html"},
+{text:"二叉树的统一迭代法",url:CARL_BASE+"binary-tree/unified-iterative-traversal.html"},
+{text:"二叉树的层序遍历 #102",url:CARL_BASE+"binary-tree/0102-binary-tree-level-order-traversal.html"},
+{text:"翻转二叉树 #226",url:CARL_BASE+"binary-tree/0226-invert-binary-tree.html"},
+{text:"对称二叉树 #101",url:CARL_BASE+"binary-tree/0101-symmetric-tree.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#94 二叉树的中序遍历",url:LC_BASE+"binary-tree-inorder-traversal/"},
+{text:"#104 二叉树的最大深度",url:LC_BASE+"maximum-depth-of-binary-tree/"},
+{text:"#226 翻转二叉树",url:LC_BASE+"invert-binary-tree/"},
+{text:"#101 对称二叉树",url:LC_BASE+"symmetric-tree/"},
+{text:"#543 二叉树的直径",url:LC_BASE+"diameter-of-binary-tree/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:2,day:12,date:"8/23",weekday:"周日",title:"二叉树深入",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00026","二叉树专题","6a7bd7a1ba7ea25419c65407"),
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"完全二叉树节点 #222",url:CARL_BASE+"binary-tree/0222-count-complete-tree-nodes.html"},
+{text:"平衡二叉树 #110",url:CARL_BASE+"binary-tree/0110-balanced-binary-tree.html"},
+{text:"二叉树的最小深度 #111",url:CARL_BASE+"binary-tree/0111-minimum-depth-of-binary-tree.html"},
+{text:"二叉树的所有路径 #257",url:CARL_BASE+"binary-tree/0257-binary-tree-paths.html"},
+{text:"左叶子之和 #404",url:CARL_BASE+"binary-tree/0404-sum-of-left-leaves.html"},
+{text:"找树左下角的值 #513",url:CARL_BASE+"binary-tree/0513-find-bottom-left-tree-value.html"},
+{text:"路径总和 #112",url:CARL_BASE+"binary-tree/0112-path-sum.html"},
+{text:"从中序与后序构造二叉树 #106",url:CARL_BASE+"binary-tree/0106-construct-binary-tree-from-inorder-and-postorder-traversal.html"},
+{text:"最大二叉树 #654",url:CARL_BASE+"binary-tree/0654-maximum-binary-tree.html"},
+{text:"合并二叉树 #617",url:CARL_BASE+"binary-tree/0617-merge-two-binary-trees.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#102 二叉树的层序遍历",url:LC_BASE+"binary-tree-level-order-traversal/"},
+{text:"#108 将有序数组转换为二叉搜索树",url:LC_BASE+"convert-sorted-array-to-binary-search-tree/"},
+{text:"#98 验证二叉搜索树",url:LC_BASE+"validate-binary-search-tree/"},
+{text:"#230 二叉搜索树中第K小的元素",url:LC_BASE+"kth-smallest-element-in-a-bst/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:2,day:13,date:"8/24",weekday:"周一",title:"二叉搜索树&公共祖先",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00026","二叉树专题","6a7bd7a1ba7ea25419c65407"),
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"二叉搜索树中的搜索 #700",url:CARL_BASE+"binary-tree/0700-search-in-a-binary-search-tree.html"},
+{text:"验证二叉搜索树 #98",url:CARL_BASE+"binary-tree/0098-validate-binary-search-tree.html"},
+{text:"二叉搜索树的最小绝对差 #530",url:CARL_BASE+"binary-tree/0530-minimum-absolute-difference-in-bst.html"},
+{text:"二叉搜索树中的众数 #501",url:CARL_BASE+"binary-tree/0501-find-mode-in-binary-search-tree.html"},
+{text:"二叉树的最近公共祖先 #236",url:CARL_BASE+"binary-tree/0236-lowest-common-ancestor-of-a-binary-tree.html"},
+{text:"二叉搜索树的最近公共祖先 #235",url:CARL_BASE+"binary-tree/0235-lowest-common-ancestor-of-a-binary-search-tree.html"},
+{text:"二叉搜索树中的插入操作 #701",url:CARL_BASE+"binary-tree/0701-insert-into-a-binary-search-tree.html"},
+{text:"删除二叉搜索树中的节点 #450",url:CARL_BASE+"binary-tree/0450-delete-node-in-a-bst.html"},
+{text:"修剪二叉搜索树 #669",url:CARL_BASE+"binary-tree/0669-trim-a-binary-search-tree.html"},
+{text:"将有序数组转换为二叉搜索树 #108",url:CARL_BASE+"binary-tree/0108-convert-sorted-array-to-binary-search-tree.html"},
+{text:"把二叉搜索树转换为累加树 #538",url:CARL_BASE+"binary-tree/0538-convert-bst-to-greater-tree.html"},
+{text:"二叉树总结篇",url:CARL_BASE+"binary-tree/binary-tree-summary.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#199 二叉树的右视图",url:LC_BASE+"binary-tree-right-side-view/"},
+{text:"#114 二叉树展开为链表",url:LC_BASE+"flatten-binary-tree-to-linked-list/"},
+{text:"#105 从前序与中序遍历序列构造二叉树",url:LC_BASE+"construct-binary-tree-from-preorder-and-inorder-traversal/"},
+{text:"#437 路径总和III",url:LC_BASE+"path-sum-iii/"},
+{text:"#236 二叉树的最近公共祖先",url:LC_BASE+"lowest-common-ancestor-of-a-binary-tree/"},
+{text:"#124 二叉树中的最大路径和",url:LC_BASE+"binary-tree-maximum-path-sum/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:2,day:14,date:"8/25",weekday:"周二",title:"回溯法",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00028","回溯与二分查找","6a7bd7a1ba7ea25419c65409"),
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"回溯算法理论基础",url:CARL_BASE+"backtracking/backtracking-basics.html"},
+{text:"组合 #77",url:CARL_BASE+"backtracking/0077-combinations.html"},
+{text:"组合优化（剪枝）",url:CARL_BASE+"backtracking/0077-combinations-optimization.html"},
+{text:"组合总和III #216",url:CARL_BASE+"backtracking/0216-combination-sum-iii.html"},
+{text:"电话号码的字母组合 #17",url:CARL_BASE+"backtracking/0017-letter-combinations-of-a-phone-number.html"},
+{text:"组合总和 #39",url:CARL_BASE+"backtracking/0039-combination-sum.html"},
+{text:"组合总和II #40",url:CARL_BASE+"backtracking/0040-combination-sum-ii.html"},
+{text:"分割回文串 #131",url:CARL_BASE+"backtracking/0131-palindrome-partitioning.html"},
+{text:"复原IP地址 #93",url:CARL_BASE+"backtracking/0093-restore-ip-addresses.html"},
+{text:"子集 #78",url:CARL_BASE+"backtracking/0078-subsets.html"},
+{text:"子集II #90",url:CARL_BASE+"backtracking/0090-subsets-ii.html"},
+{text:"递增子序列 #491",url:CARL_BASE+"backtracking/0491-increasing-subsequences.html"},
+{text:"全排列 #46",url:CARL_BASE+"backtracking/0046-permutations.html"},
+{text:"全排列II #47",url:CARL_BASE+"backtracking/0047-permutations-ii.html"},
+{text:"N皇后 #51",url:CARL_BASE+"backtracking/0051-n-queens.html"},
+{text:"解数独 #37",url:CARL_BASE+"backtracking/0037-sudoku-solver.html"},
+{text:"回溯去重另解",url:CARL_BASE+"backtracking/backtracking-deduplication.html"},
+{text:"回溯总结篇",url:CARL_BASE+"backtracking/backtracking-summary.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#46 全排列",url:LC_BASE+"permutations/"},
+{text:"#78 子集",url:LC_BASE+"subsets/"},
+{text:"#17 电话号码的字母组合",url:LC_BASE+"letter-combinations-of-a-phone-number/"},
+{text:"#39 组合总和",url:LC_BASE+"combination-sum/"},
+{text:"#22 括号生成",url:LC_BASE+"generate-parentheses/"},
+{text:"#79 单词搜索",url:LC_BASE+"word-search/"},
+{text:"#131 分割回文串",url:LC_BASE+"palindrome-partitioning/"},
+{text:"#51 N皇后",url:LC_BASE+"n-queens/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:2,day:15,date:"8/26",weekday:"周三",title:"图论&二分查找",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00027","图论专题","6a7bd7a1ba7ea25419c65408"),
+kp("K00028","回溯与二分查找","6a7bd7a1ba7ea25419c65409"),
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"图论理论基础",url:CARL_BASE+"graph/graph-theory-basics.html"},
+{text:"深度优先搜索理论基础",url:CARL_BASE+"graph/depth-first-search.html"},
+{text:"所有可达路径",url:CARL_BASE+"graph/all-reachable-paths.html"},
+{text:"广度优先搜索理论基础",url:CARL_BASE+"graph/breadth-first-search.html"},
+{text:"岛屿数量（DFS）",url:CARL_BASE+"graph/number-of-islands-dfs.html"},
+{text:"岛屿数量（BFS）",url:CARL_BASE+"graph/number-of-islands-bfs.html"},
+{text:"最大岛屿面积",url:CARL_BASE+"graph/max-area-of-island.html"},
+{text:"孤岛面积",url:CARL_BASE+"graph/isolated-island-area.html"},
+{text:"沉没孤岛",url:CARL_BASE+"graph/sinking-isolated-islands.html"},
+{text:"水流问题",url:CARL_BASE+"graph/water-flow-problem.html"},
+{text:"建造最大岛屿",url:CARL_BASE+"graph/building-the-largest-island.html"},
+{text:"为什么图论用ACM模式",url:CARL_BASE+"graph/why-graph-theory-uses-acm-mode.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#200 岛屿数量",url:LC_BASE+"number-of-islands/"},
+{text:"#994 腐烂的橘子",url:LC_BASE+"rotting-oranges/"},
+{text:"#207 课程表",url:LC_BASE+"course-schedule/"},
+{text:"#208 实现Trie（前缀树）",url:LC_BASE+"implement-trie-prefix-tree/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:2,day:16,date:"8/27",weekday:"周四",title:"图论进阶&并查集",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00027","图论专题","6a7bd7a1ba7ea25419c65408"),
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"并查集理论基础",url:CARL_BASE+"graph/union-find-basics.html"},
+{text:"冗余连接",url:CARL_BASE+"graph/0108-redundant-connection.html"},
+{text:"冗余连接II",url:CARL_BASE+"graph/0109-redundant-connection-ii.html"},
+{text:"单词接龙",url:CARL_BASE+"graph/0127-word-ladder.html"},
+{text:"软件构建（拓扑排序）",url:CARL_BASE+"graph/software-build.html"},
+{text:"图论总结篇",url:CARL_BASE+"graph/graph-theory-summary.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#35 搜索插入位置",url:LC_BASE+"search-insert-position/"},
+{text:"#74 搜索二维矩阵",url:LC_BASE+"search-a-2d-matrix/"},
+{text:"#34 在排序数组中查找元素的第一个和最后一个位置",url:LC_BASE+"find-first-and-last-position-of-element-in-sorted-array/"},
+{text:"#33 搜索旋转排序数组",url:LC_BASE+"search-in-rotated-sorted-array/"},
+{text:"#153 寻找旋转排序数组中的最小值",url:LC_BASE+"find-minimum-in-rotated-sorted-array/"},
+{text:"#4 寻找两个正序数组的中位数",url:LC_BASE+"median-of-two-sorted-arrays/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:2,day:17,date:"8/28",weekday:"周五",title:"单调栈&栈堆",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00029","栈堆与贪心","6a7bd7a1ba7ea25419c6540a"),
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"每日温度 #739",url:CARL_BASE+"monotonic-stack/0739-daily-temperatures.html"},
+{text:"下一个更大元素I #496",url:CARL_BASE+"monotonic-stack/0496-next-greater-element-i.html"},
+{text:"下一个更大元素II #503",url:CARL_BASE+"monotonic-stack/0503-next-greater-element-ii.html"},
+{text:"接雨水 #42 单调栈解法",url:CARL_BASE+"monotonic-stack/0042-trapping-rain-water.html"},
+{text:"柱状图中最大的矩形 #84",url:CARL_BASE+"monotonic-stack/0084-largest-rectangle-in-histogram.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#394 字符串解码",url:LC_BASE+"decode-string/"},
+{text:"#739 每日温度",url:LC_BASE+"daily-temperatures/"},
+{text:"#84 柱状图中最大的矩形",url:LC_BASE+"largest-rectangle-in-histogram/"},
+{text:"#215 数组中的第K个最大元素",url:LC_BASE+"kth-largest-element-in-an-array/"},
+{text:"#347 前K个高频元素",url:LC_BASE+"top-k-frequent-elements/"},
+{text:"#295 数据流的中位数",url:LC_BASE+"find-median-from-data-stream/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:2,day:18,date:"8/29",weekday:"周六",title:"贪心算法",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00029","栈堆与贪心","6a7bd7a1ba7ea25419c6540a"),
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"贪心算法理论基础",url:CARL_BASE+"greedy/greedy-basics.html"},
+{text:"分发饼干 #455",url:CARL_BASE+"greedy/0455-assign-cookies.html"},
+{text:"摆动序列 #376",url:CARL_BASE+"greedy/0376-wiggle-subsequence.html"},
+{text:"最大子序和 #53",url:CARL_BASE+"greedy/0053-maximum-subarray.html"},
+{text:"买卖股票的最佳时机II #122",url:CARL_BASE+"greedy/0122-best-time-to-buy-and-sell-stock-ii.html"},
+{text:"跳跃游戏 #55",url:CARL_BASE+"greedy/0055-jump-game.html"},
+{text:"跳跃游戏II #45",url:CARL_BASE+"greedy/0045-jump-game-ii.html"},
+{text:"K次取反后最大化的数组和 #1005",url:CARL_BASE+"greedy/1005-maximize-sum-of-array-after-k-negations.html"},
+{text:"加油站 #134",url:CARL_BASE+"greedy/0134-gas-station.html"},
+{text:"分发糖果 #135",url:CARL_BASE+"greedy/0135-candy.html"},
+{text:"柠檬水找零 #860",url:CARL_BASE+"greedy/0860-lemonade-change.html"},
+{text:"根据身高重建队列 #406",url:CARL_BASE+"greedy/0406-queue-reconstruction-by-height.html"},
+{text:"vector底层机制",url:CARL_BASE+"greedy/vector-basics.html"},
+{text:"用最少数量的箭引爆气球 #452",url:CARL_BASE+"greedy/0452-minimum-number-of-arrows-to-burst-balloons.html"},
+{text:"无重叠区间 #435",url:CARL_BASE+"greedy/0435-non-overlapping-intervals.html"},
+{text:"划分字母区间 #763",url:CARL_BASE+"greedy/0763-partition-labels.html"},
+{text:"合并区间 #56",url:CARL_BASE+"greedy/0056-merge-intervals.html"},
+{text:"单调递增的数字 #738",url:CARL_BASE+"greedy/0738-monotone-increasing-digits.html"},
+{text:"监控二叉树 #968",url:CARL_BASE+"greedy/0968-binary-tree-cameras.html"},
+{text:"贪心算法总结篇",url:CARL_BASE+"greedy/greedy-summary.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#121 买卖股票的最佳时机",url:LC_BASE+"best-time-to-buy-and-sell-stock/"},
+{text:"#55 跳跃游戏",url:LC_BASE+"jump-game/"},
+{text:"#45 跳跃游戏II",url:LC_BASE+"jump-game-ii/"},
+{text:"#763 划分字母区间",url:LC_BASE+"partition-labels/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:2,day:19,date:"8/30",weekday:"周日",title:"DP入门",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00030","一维与序列DP","6a7bd7a1ba7ea25419c6540b"),
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"动态规划理论基础",url:CARL_BASE+"dynamic-programming/dynamic-programming-basics.html"},
+{text:"斐波那契数 #509",url:CARL_BASE+"dynamic-programming/0509-fibonacci-number.html"},
+{text:"爬楼梯 #70",url:CARL_BASE+"dynamic-programming/0070-climbing-stairs.html"},
+{text:"使用最小花费爬楼梯 #746",url:CARL_BASE+"dynamic-programming/0746-min-cost-climbing-stairs.html"},
+{text:"不同路径 #62",url:CARL_BASE+"dynamic-programming/0062-unique-paths.html"},
+{text:"不同路径II #63",url:CARL_BASE+"dynamic-programming/0063-unique-paths-ii.html"},
+{text:"整数拆分 #343",url:CARL_BASE+"dynamic-programming/0343-integer-break.html"},
+{text:"不同的二叉搜索树 #96",url:CARL_BASE+"dynamic-programming/0096-unique-binary-search-trees.html"},
+{text:"0-1背包理论基础（一）",url:CARL_BASE+"dynamic-programming/zero-one-knapsack-1.html"},
+{text:"0-1背包理论基础（二）",url:CARL_BASE+"dynamic-programming/zero-one-knapsack-2.html"},
+{text:"分割等和子集 #416",url:CARL_BASE+"dynamic-programming/0416-partition-equal-subset-sum.html"},
+{text:"最后一块石头的重量II #1049",url:CARL_BASE+"dynamic-programming/1049-last-stone-weight-ii.html"},
+{text:"目标和 #494",url:CARL_BASE+"dynamic-programming/0494-target-sum.html"},
+{text:"一和零 #474",url:CARL_BASE+"dynamic-programming/0474-ones-and-zeroes.html"},
+{text:"完全背包理论基础",url:CARL_BASE+"dynamic-programming/complete-knapsack-basics.html"},
+{text:"背包问题总结篇",url:CARL_BASE+"dynamic-programming/knapsack-summary.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#70 爬楼梯",url:LC_BASE+"climbing-stairs/"},
+{text:"#118 杨辉三角",url:LC_BASE+"pascals-triangle/"},
+{text:"#198 打家劫舍",url:LC_BASE+"house-robber/"},
+{text:"#279 完全平方数",url:LC_BASE+"perfect-squares/"},
+{text:"#322 零钱兑换",url:LC_BASE+"coin-change/"},
+{text:"#139 单词拆分",url:LC_BASE+"word-break/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:2,day:20,date:"8/31",weekday:"周一",title:"打家劫舍&买卖股票",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00030","一维与序列DP","6a7bd7a1ba7ea25419c6540b"),
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"打家劫舍 #198",url:CARL_BASE+"dynamic-programming/0198-house-robber.html"},
+{text:"打家劫舍II #213",url:CARL_BASE+"dynamic-programming/0213-house-robber-ii.html"},
+{text:"打家劫舍III #337",url:CARL_BASE+"dynamic-programming/0337-house-robber-iii.html"},
+{text:"买卖股票的最佳时机I #121",url:CARL_BASE+"dynamic-programming/0121-best-time-to-buy-and-sell-stock.html"},
+{text:"买卖股票的最佳时机II #122",url:CARL_BASE+"dynamic-programming/0122-best-time-to-buy-and-sell-stock-ii.html"},
+{text:"买卖股票的最佳时机III #123",url:CARL_BASE+"dynamic-programming/0123-best-time-to-buy-and-sell-stock-iii.html"},
+{text:"买卖股票的最佳时机IV #188",url:CARL_BASE+"dynamic-programming/0188-best-time-to-buy-and-sell-stock-iv.html"},
+{text:"买卖股票含冷冻期 #309",url:CARL_BASE+"dynamic-programming/0309-best-time-to-buy-and-sell-stock-with-cooldown.html"},
+{text:"买卖股票含手续费 #714",url:CARL_BASE+"dynamic-programming/0714-best-time-to-buy-and-sell-stock-with-transaction-fee.html"},
+{text:"股票问题总结篇",url:CARL_BASE+"dynamic-programming/stock-summary.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#300 最长递增子序列",url:LC_BASE+"longest-increasing-subsequence/"},
+{text:"#152 乘积最大子数组",url:LC_BASE+"maximum-product-subarray/"},
+{text:"#416 分割等和子集",url:LC_BASE+"partition-equal-subset-sum/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:2,day:21,date:"9/1",weekday:"周二",title:"子序列&DP总结",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00031","多维与进阶DP","6a7bd7a1ba7ea25419c6540c"),
+]},
+{name:"Python 教程",tag:"py",items:[
+{text:"Ch.12 虚拟环境和包（选读，了解即可）",url:PY_BASE+"venv.html"},
+]},
+{name:"代码随想录",tag:"carl",items:[
+{text:"最长连续递增序列 #674",url:CARL_BASE+"dynamic-programming/0674-longest-continuous-increasing-subsequence.html"},
+{text:"最长重复子数组 #718",url:CARL_BASE+"dynamic-programming/0718-maximum-length-of-repeated-subarray.html"},
+{text:"最长公共子序列 #1143",url:CARL_BASE+"dynamic-programming/1143-longest-common-subsequence.html"},
+{text:"不相交的线 #1035",url:CARL_BASE+"dynamic-programming/1035-uncrossed-lines.html"},
+{text:"最大子序和（DP解法）#53",url:CARL_BASE+"dynamic-programming/0053-maximum-subarray.html"},
+{text:"判断子序列 #392",url:CARL_BASE+"dynamic-programming/0392-is-subsequence.html"},
+{text:"不同的子序列 #115",url:CARL_BASE+"dynamic-programming/0115-distinct-subsequences.html"},
+{text:"两个字符串的删除操作 #583",url:CARL_BASE+"dynamic-programming/0583-delete-operation-for-two-strings.html"},
+{text:"编辑距离 #72",url:CARL_BASE+"dynamic-programming/0072-edit-distance.html"},
+{text:"编辑距离总结篇",url:CARL_BASE+"dynamic-programming/edit-distance-summary.html"},
+{text:"回文子串 #647",url:CARL_BASE+"dynamic-programming/0647-palindromic-substrings.html"},
+{text:"最长回文子序列 #516",url:CARL_BASE+"dynamic-programming/0516-longest-palindromic-subsequence.html"},
+{text:"动态规划总结篇",url:CARL_BASE+"dynamic-programming/dynamic-programming-summary.html"},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#32 最长有效括号",url:LC_BASE+"longest-valid-parentheses/"},
+{text:"#62 不同路径",url:LC_BASE+"unique-paths/"},
+{text:"#64 最小路径和",url:LC_BASE+"minimum-path-sum/"},
+{text:"#5 最长回文子串",url:LC_BASE+"longest-palindromic-substring/"},
+{text:"#1143 最长公共子序列",url:LC_BASE+"longest-common-subsequence/"},
+{text:"#72 编辑距离",url:LC_BASE+"edit-distance/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"阶段②总复盘：所有专题笔记整理 + 错题回顾",url:""},
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+// ============ PHASE 3: 冲刺收尾 (DAY 22-30) ============
+{phase:3,day:22,date:"9/2",weekday:"周三",title:"华为机考启动",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00032","机考基本信息","6a7bd7a1ba7ea25419c6540d"),
+kp("K00033","常考知识点分布","6a7bd7a1ba7ea25419c6540e"),
+kp("K00034","刷题三大策略","6a7bd7a1ba7ea25419c6540f"),
+kp("K00035","ACM模式Python模板","6a7bd7a1ba7ea25419c65410"),
+]},
+{name:"华为机考",tag:"hw",items:[
+{text:"HJ1 字符串最后一个单词的长度",url:HW_URL},
+{text:"HJ2 计算某字符出现次数",url:HW_URL},
+{text:"HJ3 明明的随机数",url:HW_URL},
+{text:"HJ4 字符串分隔",url:HW_URL},
+{text:"HJ5 进制转换",url:HW_URL},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"#136 只出现一次的数字",url:LC_BASE+"single-number/"},
+{text:"#169 多数元素",url:LC_BASE+"majority-element/"},
+{text:"#75 颜色分类",url:LC_BASE+"sort-colors/"},
+{text:"#31 下一个排列",url:LC_BASE+"next-permutation/"},
+{text:"#287 寻找重复数",url:LC_BASE+"find-the-duplicate-number/"},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:3,day:23,date:"9/3",weekday:"周四",title:"华为机考HJ6-HJ10",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00035","ACM模式Python模板（实战）","6a7bd7a1ba7ea25419c65410"),
+]},
+{name:"华为机考",tag:"hw",items:[
+{text:"HJ6 质数因子",url:HW_URL},
+{text:"HJ7 取近似值",url:HW_URL},
+{text:"HJ8 合并表记录",url:HW_URL},
+{text:"HJ9 提取不重复的整数",url:HW_URL},
+{text:"HJ10 字符个数统计",url:HW_URL},
+]},
+{name:"LeetCode 二刷",tag:"lc",items:[
+{text:"哈希类错题二刷",url:LC_STUDYPLAN},
+{text:"双指针类错题二刷",url:LC_STUDYPLAN},
+{text:"滑动窗口类错题二刷",url:LC_STUDYPLAN},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:3,day:24,date:"9/4",weekday:"周五",title:"华为机考HJ11-HJ15",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00035","ACM模式Python模板（实战）","6a7bd7a1ba7ea25419c65410"),
+]},
+{name:"华为机考",tag:"hw",items:[
+{text:"HJ11 数字颠倒",url:HW_URL},
+{text:"HJ12 字符串反转",url:HW_URL},
+{text:"HJ13 句子逆序",url:HW_URL},
+{text:"HJ14 字串数",url:HW_URL},
+{text:"HJ15 求int型正整数在内存中存储时1的个数",url:HW_URL},
+]},
+{name:"LeetCode 二刷",tag:"lc",items:[
+{text:"数组类错题二刷",url:LC_STUDYPLAN},
+{text:"矩阵类错题二刷",url:LC_STUDYPLAN},
+{text:"链表类错题二刷",url:LC_STUDYPLAN},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:3,day:25,date:"9/5",weekday:"周六",title:"华为机考HJ16-HJ20",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00035","ACM模式Python模板（实战）","6a7bd7a1ba7ea25419c65410"),
+]},
+{name:"华为机考",tag:"hw",items:[
+{text:"HJ16 购物单",url:HW_URL},
+{text:"HJ17 坐标移动",url:HW_URL},
+{text:"HJ18 识别有效的IP地址和掩码",url:HW_URL},
+{text:"HJ19 简单错误记录",url:HW_URL},
+{text:"HJ20 密码验证合格程序",url:HW_URL},
+]},
+{name:"LeetCode 二刷",tag:"lc",items:[
+{text:"二叉树类错题二刷",url:LC_STUDYPLAN},
+{text:"图论类错题二刷",url:LC_STUDYPLAN},
+{text:"回溯类错题二刷",url:LC_STUDYPLAN},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:3,day:26,date:"9/6",weekday:"周日",title:"华为机考HJ21-HJ25",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00035","ACM模式Python模板（实战）","6a7bd7a1ba7ea25419c65410"),
+]},
+{name:"华为机考",tag:"hw",items:[
+{text:"HJ21 简单密码",url:HW_URL},
+{text:"HJ22 汽水瓶",url:HW_URL},
+{text:"HJ23 删除字符串中出现次数最少的字符",url:HW_URL},
+{text:"HJ24 合唱队形",url:HW_URL},
+{text:"HJ25 数据分类处理",url:HW_URL},
+]},
+{name:"LeetCode 二刷",tag:"lc",items:[
+{text:"二分查找类错题二刷",url:LC_STUDYPLAN},
+{text:"栈堆类错题二刷",url:LC_STUDYPLAN},
+{text:"贪心类错题二刷",url:LC_STUDYPLAN},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:3,day:27,date:"9/7",weekday:"周一",title:"模拟考试1 (HJ26-HJ40)",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00032","机考基本信息","6a7bd7a1ba7ea25419c6540d"),
+kp("K00034","刷题三大策略","6a7bd7a1ba7ea25419c6540f"),
+kp("K00035","ACM模式Python模板","6a7bd7a1ba7ea25419c65410"),
+]},
+{name:"华为机考 模拟考试1",tag:"hw",items:[
+{text:"HJ26-HJ40（15题，限时3h，ACM模式）",url:HW_URL},
+{text:"模拟考试复盘：错题归因 + 薄弱点定位",url:""},
+]},
+{name:"LeetCode 二刷",tag:"lc",items:[
+{text:"DP类错题二刷",url:LC_STUDYPLAN},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:3,day:28,date:"9/8",weekday:"周二",title:"模拟考试2 (HJ41-HJ55)",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00032","机考基本信息","6a7bd7a1ba7ea25419c6540d"),
+kp("K00034","刷题三大策略","6a7bd7a1ba7ea25419c6540f"),
+kp("K00035","ACM模式Python模板","6a7bd7a1ba7ea25419c65410"),
+]},
+{name:"华为机考 模拟考试2",tag:"hw",items:[
+{text:"HJ41-HJ55（15题，限时3h，ACM模式）",url:HW_URL},
+{text:"模拟考试复盘：错题归因 + 薄弱点定位",url:""},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"所有仍不熟练的题再过一遍",url:LC_STUDYPLAN},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"行测/申论 1h",url:""},
+]},
+]},
+
+{phase:3,day:29,date:"9/9",weekday:"周三",title:"模拟考试3 (HJ56-HJ70)",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00032","机考基本信息","6a7bd7a1ba7ea25419c6540d"),
+kp("K00034","刷题三大策略","6a7bd7a1ba7ea25419c6540f"),
+kp("K00035","ACM模式Python模板","6a7bd7a1ba7ea25419c65410"),
+]},
+{name:"华为机考 模拟考试3",tag:"hw",items:[
+{text:"HJ56-HJ70（15题，限时3h，ACM模式）",url:HW_URL},
+{text:"模拟考试复盘：错题归因 + 薄弱点定位",url:""},
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"所有错题最终回顾",url:LC_STUDYPLAN},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"核心模板背诵（二分/双指针/滑动窗口/BFS/DFS/DP/回溯/贪心）",url:""},
+]},
+]},
+
+{phase:3,day:30,date:"9/10",weekday:"周四",title:"总复盘 & 模板最终背诵",
+groups:[
+{name:"知识点",tag:"kp",items:[
+kp("K00036","五大核心资料","6a7bd7a1ba7ea25419c65411"),
+kp("K00037","四大辅助资料","6a7bd7a1ba7ea25419c65412"),
+]},
+{name:"LeetCode",tag:"lc",items:[
+{text:"全部错题最终回顾",url:LC_STUDYPLAN},
+]},
+{name:"华为机考",tag:"hw",items:[
+{text:"全部错题最终回顾",url:HW_URL},
+]},
+{name:"晚间",tag:"review",items:[
+{text:"核心模板最终背诵 + Python 语法速查",url:""},
+{text:"30天总结：Hot 100 吃透几道？华为机考几道？",url:""},
+]},
+]},
+
+];
+
+// ====== DATE SHIFT FEATURE ======
+let tkPhase=1, tkDay=1, tkView='day', tkOverviewOpen={}, tkInited=false;
+function tkEnsure(){ if(!state.tracker30||typeof state.tracker30!=='object') state.tracker30={checkState:{},shifts:{}}; if(!state.tracker30.checkState||typeof state.tracker30.checkState!=='object') state.tracker30.checkState={}; if(!state.tracker30.shifts||typeof state.tracker30.shifts!=='object') state.tracker30.shifts={}; }
+function tkKey(day,gi,ii){ return 'day'+day+'-'+gi+'-'+ii; }
+function tkSave(){ tkEnsure(); save(); }
+function tkDayDate(dayObj){
+  var total=0, sh=state.tracker30.shifts;
+  for(var from in sh){ if(dayObj.day>=parseInt(from,10)) total+=sh[from]; }
+  if(total<=0) return {date:dayObj.date, weekday:dayObj.weekday};
+  var p=dayObj.date.split('/').map(Number);
+  var dt=new Date(2026, p[0]-1, p[1]); dt.setDate(dt.getDate()+total);
+  return {date:(dt.getMonth()+1)+'/'+dt.getDate(), weekday:TK_WEEKDAYS_CN[dt.getDay()]};
+}
+function tkTodayDay(){
+  var t=new Date(), ts=(t.getMonth()+1)+'/'+t.getDate();
+  for(var i=0;i<TK_PLAN.length;i++){ if(tkDayDate(TK_PLAN[i]).date===ts) return TK_PLAN[i].day; }
+  return -1;
+}
+function tkCountAll(){ var total=0,done=0; TK_PLAN.forEach(function(d){d.groups.forEach(function(g,gi){g.items.forEach(function(it,ii){total++; if(state.tracker30.checkState[tkKey(d.day,gi,ii)])done++;});});}); return {total:total,done:done}; }
+function tkCountDay(d){ var total=0,done=0; d.groups.forEach(function(g,gi){g.items.forEach(function(it,ii){total++; if(state.tracker30.checkState[tkKey(d.day,gi,ii)])done++;});}); return {total:total,done:done}; }
+function tkCountCats(){
+  var cats={py:0,carl:0,lc:0,hw:0,kp:0,review:0}, done={py:0,carl:0,lc:0,hw:0,kp:0,review:0};
+  var labels={py:'Python 教程',carl:'代码随想录',lc:'Hot 100',hw:'华为机考',kp:'知识点',review:'晚间复盘'};
+  TK_PLAN.forEach(function(d){d.groups.forEach(function(g,gi){var tag=g.tag||'review'; if(cats[tag]!==undefined){ cats[tag]+=g.items.length; g.items.forEach(function(it,ii){ if(state.tracker30.checkState[tkKey(d.day,gi,ii)]) done[tag]++; }); }});});
+  return {cats:cats, done:done, labels:labels};
+}
+function tkIcon(tag){ var m={kp:'🧠',py:'🐍',carl:'📖',lc:'🔥',hw:'💼',review:'🌙'}; return m[tag]||'📋'; }
+function tkTagL(){ return {kp:'知识点',py:'Python',carl:'随想录',lc:'Hot100',hw:'华为',review:'晚间'}; }
+function tkStatsHtml(){
+  var all=tkCountAll(), c=tkCountCats();
+  var tp=all.total>0?Math.round(all.done/all.total*100):0;
+  var h='<div class="tk-stats"><div class="tk-stat tk-stat-total"><div class="tk-num">'+all.done+'/'+all.total+'</div><div class="tk-label">总进度</div><div class="tk-bar"><div class="tk-fill" style="width:'+tp+'%"></div></div></div>';
+  ['py','carl','lc','hw'].forEach(function(k){ if(c.cats[k]>0){ var p=Math.round(c.done[k]/c.cats[k]*100); h+='<div class="tk-stat"><div class="tk-num">'+c.done[k]+'/'+c.cats[k]+'</div><div class="tk-label">'+c.labels[k]+'</div><div class="tk-bar"><div class="tk-fill" style="width:'+p+'%"></div></div></div>'; }});
+  h+='</div>'; return h;
+}
+function tkDayViewHtml(todayDay){
+  var d=TK_PLAN.find(function(p){return p.day===tkDay;});
+  if(!d) return '<div class="tk-empty">未找到该天计划</div>';
+  var dd=tkDayDate(d), c=tkCountDay(d), pct=c.total>0?Math.round(c.done/c.total*100):0;
+  var phaseName=d.phase===1?'阶段① 语法筑基':d.phase===2?'阶段② 专题突破':d.phase===3?'阶段③ 冲刺收尾':'缓冲日';
+  var allDone=c.total>0&&c.done===c.total;
+  var h='<div class="tk-daycard">';
+  h+='<div class="tk-dhead"><div><div class="tk-crumb">'+phaseName+'</div><div class="tk-dtitle">DAY '+d.day+' · '+esc(d.title)+'</div><div class="tk-dmeta">'+c.total+' 个任务 · 已完成 '+c.done+(d.day===todayDay?' · 📍今天':'')+'</div></div><div class="tk-date"><div class="tk-ddate">'+dd.date+'</div><div class="tk-dwd">'+dd.weekday+'</div></div></div>';
+  h+='<div class="tk-dbar"><div class="tk-bar"><div class="tk-fill" style="width:'+pct+'%"></div></div><span class="tk-pct">'+c.done+'/'+c.total+' · '+pct+'%</span></div>';
+  h+='<div class="tk-selall"><button class="btn btn-sm" data-tk-act="selall">'+(allDone?'取消全选':'全选本日')+'</button></div>';
+  var tl=tkTagL();
+  d.groups.forEach(function(g,gi){
+    var gd=g.items.filter(function(it,ii){return state.tracker30.checkState[tkKey(d.day,gi,ii)];}).length;
+    h+='<div class="tk-group"><div class="tk-gtitle"><span class="tk-ico">'+tkIcon(g.tag)+'</span><span>'+esc(g.name)+'</span><span class="tk-tag tk-tag-'+(g.tag||'review')+'">'+(tl[g.tag]||'其他')+'</span><span class="tk-gcount">'+gd+'/'+g.items.length+'</span></div>';
+    g.items.forEach(function(it,ii){
+      var key=tkKey(d.day,gi,ii), on=state.tracker30.checkState[key]?'on':'';
+      var link=it.url?'<a href="'+it.url+'" target="_blank" rel="noopener" class="tk-link">打开 ↗</a>':'';
+      h+='<div class="tk-task '+on+'" data-tk-key="'+key+'"><span class="tk-cb">'+(on?'✓':'')+'</span><span class="tk-text">'+esc(it.text)+'</span>'+link+'</div>';
+    });
+    h+='</div>';
+  });
+  h+='</div>'; return h;
+}
+function tkOverviewHtml(todayDay){
+  var days=tkPhase===0?TK_PLAN:TK_PLAN.filter(function(d){return d.phase===tkPhase;});
+  var tl=tkTagL();
+  var h='';
+  days.forEach(function(d){
+    var c=tkCountDay(d), pct=c.total>0?Math.round(c.done/c.total*100):0;
+    var cls=pct===100?'c100':(pct>0?'':'');
+    var open=tkOverviewOpen[d.day]?' open':'';
+    h+='<div class="tk-ovday'+open+'" data-tk-ov="'+d.day+'">';
+    h+='<div class="tk-ovhead" data-tk-act="ov" data-tk-val="'+d.day+'"><span class="tk-ovn">DAY '+d.day+'</span><div class="tk-ovt">'+esc(d.title)+' <span class="tk-ovm">'+tkDayDate(d).date+' '+tkDayDate(d).weekday+(d.day===todayDay?' · 今天':'')+'</span></div><span class="tk-ovp '+cls+'">'+c.done+'/'+c.total+'</span><span class="tk-ovarr">▶</span></div>';
+    h+='<div class="tk-ovbody">';
+    d.groups.forEach(function(g,gi){
+      h+='<div class="tk-group"><div class="tk-gtitle"><span class="tk-ico">'+tkIcon(g.tag)+'</span><span>'+esc(g.name)+'</span><span class="tk-tag tk-tag-'+(g.tag||'review')+'">'+(tl[g.tag]||'其他')+'</span></div>';
+      g.items.forEach(function(it,ii){
+        var key=tkKey(d.day,gi,ii), on=state.tracker30.checkState[key]?'on':'';
+        var link=it.url?'<a href="'+it.url+'" target="_blank" rel="noopener" class="tk-link">打开 ↗</a>':'';
+        h+='<div class="tk-task '+on+'" data-tk-key="'+key+'"><span class="tk-cb">'+(on?'✓':'')+'</span><span class="tk-text">'+esc(it.text)+'</span>'+link+'</div>';
+      });
+      h+='</div>';
+    });
+    h+='</div></div>';
+  });
+  return h;
+}
+function tkRender(){
+  tkEnsure();
+  var sec=el('tab-tracker'); if(!sec) return;
+  if(!tkInited){ tkDay=tkTodayDay(); if(tkDay<1) tkDay=1; tkInited=true; }
+  var todayDay=tkTodayDay();
+  var h=tkStatsHtml();
+  h+='<div class="tk-tools"><div class="tk-phases">';
+  var pn=['全部','阶段①','阶段②','阶段③'];
+  for(var i=0;i<4;i++){ h+='<button class="tk-phase'+(tkPhase===i?' on':'')+'" data-tk-act="phase" data-tk-val="'+i+'">'+pn[i]+'</button>'; }
+  h+='</div><div class="tk-tools-r">';
+  h+='<button class="btn btn-sm'+(tkView==='day'?' btn-primary':'')+'" data-tk-act="view" data-tk-val="day">📅 按天查看</button>';
+  h+='<button class="btn btn-sm'+(tkView==='overview'?' btn-primary':'')+'" data-tk-act="view" data-tk-val="overview">📊 总览</button>';
+  h+='<button class="btn btn-sm" data-tk-act="today">📍 今天</button>';
+  h+='<button class="btn btn-sm" data-tk-act="shift">📅 顺延</button>';
+  h+='<button class="btn btn-sm" data-tk-act="rshifts">↩ 重置日期</button>';
+  h+='<button class="btn btn-sm" data-tk-act="reset">🗑 重置打卡</button>';
+  h+='</div></div>';
+  var days=tkPhase===0?TK_PLAN:TK_PLAN.filter(function(d){return d.phase===tkPhase;});
+  h+='<div class="tk-days">';
+  days.forEach(function(d){
+    var c=tkCountDay(d), dd=tkDayDate(d);
+    var cls=(c.total>0&&c.done===c.total?'done ':'')+(d.day===tkDay?'on ':'')+(d.day===todayDay?'today ':'');
+    h+='<button class="tk-day '+cls+'" data-tk-act="day" data-tk-val="'+d.day+'"><span class="tk-day-n">DAY '+d.day+'</span><span class="tk-day-d">'+dd.date+' '+dd.weekday+'</span></button>';
+  });
+  h+='</div>';
+  h+=(tkView==='day'?tkDayViewHtml(todayDay):tkOverviewHtml(todayDay));
+  sec.innerHTML=h;
+}
+function tkToggle(key){
+  tkEnsure();
+  state.tracker30.checkState[key]=!state.tracker30.checkState[key];
+  tkSave();
+  var task=document.querySelector('[data-tk-key="'+key+'"]');
+  if(task){ var on=!!state.tracker30.checkState[key]; task.classList.toggle('on',on); var cb=task.querySelector('.tk-cb'); if(cb) cb.textContent=on?'✓':''; }
+  var m=key.match(/^day(\d+)-(\d+)-(\d+)$/);
+  if(m){
+    var day=parseInt(m[1],10), gi=parseInt(m[2],10), ii=parseInt(m[3],10);
+    var d=TK_PLAN.find(function(p){return p.day===day;});
+    if(d){
+      var c=tkCountDay(d), pct=c.total>0?Math.round(c.done/c.total*100):0;
+      if(tkView==='day'&&day===tkDay){
+        var groups=document.querySelectorAll('.tk-group');
+        d.groups.forEach(function(g,gi2){
+          var gd=g.items.filter(function(it,i2){return state.tracker30.checkState[tkKey(day,gi2,i2)];}).length;
+          if(groups[gi2]){ var gc=groups[gi2].querySelector('.tk-gcount'); if(gc) gc.textContent=gd+'/'+g.items.length; }
+        });
+        var bar=document.querySelector('.tk-dbar .tk-fill'); if(bar) bar.style.width=pct+'%';
+        var pp=document.querySelector('.tk-dbar .tk-pct'); if(pp) pp.textContent=c.done+'/'+c.total+' · '+pct+'%';
+        var sel=document.querySelector('[data-tk-act="selall"]'); if(sel) sel.textContent=(c.total>0&&c.done===c.total)?'取消全选':'全选本日';
+      }
+      if(tkView==='overview'){
+        var wrap=document.querySelector('[data-tk-ov="'+day+'"]');
+        if(wrap){ var op=wrap.querySelector('.tk-ovp'); if(op){ op.textContent=c.done+'/'+c.total; op.classList.toggle('c100',pct===100); } }
+      }
+    }
+  }
+  var sec=el('tab-tracker'); if(!sec||sec.classList.contains('hidden')) return;
+  // 更新统计条（总进度 + 分类卡）
+  var all=tkCountAll(); var tot=document.querySelector('.tk-stat-total .tk-num'); if(tot) tot.textContent=all.done+'/'+all.total;
+  var c2=tkCountCats();
+  var catEls=document.querySelectorAll('.tk-stat:not(.tk-stat-total)');
+  var ci=0;
+  ['py','carl','lc','hw'].forEach(function(k){ if(c2.cats[k]>0){ var ce=catEls[ci++]; if(ce){ var cn=ce.querySelector('.tk-num'); if(cn) cn.textContent=c2.done[k]+'/'+c2.cats[k]; } } });
+  // 更新天选择条 done 标记
+  var d0=TK_PLAN.find(function(p){return p.day===day;});
+  if(d0){
+    var c0=tkCountDay(d0);
+    var btn=document.querySelector('[data-tk-act="day"][data-tk-val="'+day+'"]');
+    if(btn) btn.classList.toggle('done',c0.total>0&&c0.done===c0.total);
+  }
+}
+function tkHandleAct(actEl){
+  var act=actEl.getAttribute('data-tk-act'), val=actEl.getAttribute('data-tk-val');
+  if(act==='phase'){
+    tkPhase=parseInt(val,10);
+    var days=TK_PLAN.filter(function(d){return d.phase===tkPhase;});
+    if(tkPhase===0) tkView='overview'; else { if(days.length&&!days.find(function(d){return d.day===tkDay;})) tkDay=days[0].day; }
+    tkRender();
+  } else if(act==='view'){ tkView=val; tkRender(); }
+  else if(act==='day'){ tkDay=parseInt(val,10); tkRender(); var card=document.querySelector('.tk-daycard'); if(card){ try{ window.scrollTo({top:card.offsetTop-120,behavior:'smooth'}); }catch(e){} } }
+  else if(act==='today'){
+    var t=tkTodayDay();
+    if(t<1){ showToast('今天不在计划日期范围内（8/12-9/10），已切到 DAY 1',true); tkDay=1; } else tkDay=t;
+    tkView='day'; var d0=TK_PLAN.find(function(p){return p.day===tkDay;});
+    if(d0&&d0.phase!==tkPhase&&tkPhase!==0) tkPhase=d0.phase;
+    tkRender(); var card=document.querySelector('.tk-daycard'); if(card){ try{ window.scrollTo({top:card.offsetTop-120,behavior:'smooth'}); }catch(e){} }
+  }
+  else if(act==='ov'){
+    var day=parseInt(val,10); tkOverviewOpen[day]=!tkOverviewOpen[day]; tkRender();
+  }
+  else if(act==='selall'){
+    var d=TK_PLAN.find(function(p){return p.day===tkDay;}); if(!d) return;
+    var all=tkCountDay(d); var allDone=all.total>0&&all.done===all.total;
+    tkEnsure();
+    d.groups.forEach(function(g,gi){ g.items.forEach(function(it,ii){ state.tracker30.checkState[tkKey(d.day,gi,ii)]=!allDone; }); });
+    tkSave(); tkRender();
+  }
+  else if(act==='shift'){
+    openModal('<h3>📅 日期顺延</h3><div class="mh-sub">从第几天开始顺延 1 天？该天及之后所有日期各后移 1 天。</div>'+
+      '<input class="clear-input" id="tkShiftInput" type="number" min="1" max="30" placeholder="输入 DAY 编号（1-30）">'+
+      '<div class="two" style="margin-top:14px"><button class="btn btn-primary" data-tk-act="shift-ok">确认顺延</button><button class="btn btn-line" data-tk-act="shift-cancel">取消</button></div>');
+  }
+  else if(act==='shift-ok'){
+    var inp=el('tkShiftInput'); var v=parseInt((inp?inp.value:'').trim(),10);
+    if(isNaN(v)||v<1||v>30){ showToast('请输入 1-30 之间的数字',true); return; }
+    tkEnsure();
+    state.tracker30.shifts[v]=(state.tracker30.shifts[v]||0)+1;
+    tkSave(); closeModal(); tkRender();
+    var ents=Object.keys(state.tracker30.shifts).sort(function(a,b){return a-b;});
+    var sum=ents.map(function(d){return 'DAY '+d+' (+'+state.tracker30.shifts[d]+')';}).join('，');
+    showToast('已从 DAY '+v+' 顺延 1 天'+(sum?('：'+sum):''));
+  }
+  else if(act==='shift-cancel'){ closeModal(); }
+  else if(act==='rshifts'){
+    openModal('<h3>↩ 重置日期顺延</h3><div class="mh-sub">确定重置所有日期顺延？恢复为原始日期。</div>'+
+      '<div class="two"><button class="btn btn-primary" data-tk-act="rshifts-ok">确定</button><button class="btn btn-line" data-tk-act="rshifts-cancel">取消</button></div>');
+  }
+  else if(act==='rshifts-ok'){ tkEnsure(); state.tracker30.shifts={}; tkSave(); closeModal(); tkRender(); showToast('已重置为原始日期'); }
+  else if(act==='rshifts-cancel'){ closeModal(); }
+  else if(act==='reset'){
+    openModal('<h3>🗑 重置全部打卡</h3><div class="mh-sub">确定重置所有打卡记录？此操作不可撤销，所有勾选状态将被清空。</div>'+
+      '<div class="two"><button class="btn btn-primary" data-tk-act="reset-ok">确定</button><button class="btn btn-line" data-tk-act="reset-cancel">取消</button></div>');
+  }
+  else if(act==='reset-ok'){ tkEnsure(); state.tracker30.checkState={}; tkSave(); closeModal(); tkRender(); showToast('已重置全部打卡'); }
+  else if(act==='reset-cancel'){ closeModal(); }
+}
+// 打卡 tab 事件委托（仅响应 tk 元素, 不影响其他 tab）
+document.addEventListener('click', function(e){
+  var actEl=e.target.closest('[data-tk-act]');
+  if(actEl){ tkHandleAct(actEl); return; }
+  var taskEl=e.target.closest('.tk-task');
+  if(taskEl){
+    var sec=el('tab-tracker');
+    if(sec&&!sec.classList.contains('hidden')){
+      if(e.target.closest('a')) return;   // 链接区域不触发勾选
+      tkToggle(taskEl.getAttribute('data-tk-key'));
+    }
+  }
+});
+
+
 load();initNavIcons();renderToday();renderBanner();pullFromServer();
 </script>
 </body>
