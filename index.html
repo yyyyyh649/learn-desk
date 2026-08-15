@@ -1890,6 +1890,7 @@ kp("K00037","四大辅助资料","6a7bd7a1ba7ea25419c65412"),
 
 // ====== DATE SHIFT FEATURE ======
 let tkPhase=1, tkDay=1, tkView='day', tkOverviewOpen={}, tkInited=false;
+const TK_WEEKDAYS_CN=['周日','周一','周二','周三','周四','周五','周六'];
 function tkEnsure(){ if(!state.tracker30||typeof state.tracker30!=='object') state.tracker30={checkState:{},shifts:{}}; if(!state.tracker30.checkState||typeof state.tracker30.checkState!=='object') state.tracker30.checkState={}; if(!state.tracker30.shifts||typeof state.tracker30.shifts!=='object') state.tracker30.shifts={}; }
 function tkKey(day,gi,ii){ return 'day'+day+'-'+gi+'-'+ii; }
 function tkSave(){ tkEnsure(); save(); }
